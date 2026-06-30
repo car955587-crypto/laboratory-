@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Agarsen Laboratory - Book lab tests online, compare prices, and get home sample collection. Premium healthcare diagnostics platform.">
+    <meta name="keywords" content="laboratory tests, book tests online, price comparison, home sample collection, diagnostics">
+    <meta name="author" content="Agarsen Laboratory">
+    <meta property="og:title" content="Agarsen Laboratory - Book Lab Tests Online">
+    <meta property="og:description" content="Search, compare, and book laboratory tests online with home sample collection.">
+    <meta property="og:type" content="website">
+    
+    <title>Agarsen Laboratory - Book Lab Tests Online | Price Comparison & Home Collection</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top navbar-shadow">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <div class="logo-wrapper">
+                    <i class="fas fa-flask-vial brand-icon"></i>
+                </div>
+                <div class="brand-text ms-2">
+                    <h5 class="mb-0">Agarsen</h5>
+                    <small>Laboratory</small>
+                </div>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#tests">Tests</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#laboratories">Laboratories</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#packages">Packages</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+                <div class="nav-actions ms-3">
+                    <button class="btn btn-sm btn-outline-primary me-2" id="darkModeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="btn btn-sm btn-primary">Login</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+        <div class="hero-background"></div>
+        <div class="container position-relative z-3 py-5">
+            <div class="row align-items-center min-vh-100">
+                <div class="col-lg-6">
+                    <h1 class="hero-title mb-4">
+                        Your Health,
+                        <span class="gradient-text">Our Priority</span>
+                    </h1>
+                    <p class="hero-subtitle mb-5">
+                        Search lab tests, compare prices across laboratories, book online, and get home sample collection. All in one place.
+                    </p>
+                    
+                    <!-- Search Widget -->
+                    <div class="search-widget">
+                        <div class="search-header mb-3">
+                            <h5 class="mb-0">Search Your Test</h5>
+                        </div>
+                        <div class="search-container">
+                            <div class="search-tabs mb-3">
+                                <button class="tab-btn active" data-tab="test">By Test Name</button>
+                                <button class="tab-btn" data-tab="city">By City</button>
+                            </div>
+                            
+                            <div class="tab-content">
+                                <div class="tab-pane active" id="test-tab">
+                                    <div class="position-relative">
+                                        <input type="text" class="form-control search-input" placeholder="e.g., CBC, Blood Sugar, Thyroid Profile..." id="testSearch">
+                                        <div class="suggestions-dropdown" id="testSuggestions" style="display: none;">
+                                            <!-- Suggestions will be populated by JS -->
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="tab-pane" id="city-tab">
+                                    <div class="position-relative">
+                                        <input type="text" class="form-control search-input" placeholder="Enter your city..." id="citySearch">
+                                        <div class="suggestions-dropdown" id="citySuggestions" style="display: none;">
+                                            <!-- Suggestions will be populated by JS -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <button class="btn btn-primary w-100 mt-3 search-btn" id="searchBtn">
+                                <i class="fas fa-search me-2"></i>Search Tests
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6 text-center">
+                    <div class="hero-illustration">
+                        <div class="floating-card card-1">
+                            <i class="fas fa-microscope"></i>
+                            <p>Lab Tests</p>
+                        </div>
+                        <div class="floating-card card-2">
+                            <i class="fas fa-home"></i>
+                            <p>Home Sample</p>
+                        </div>
+                        <div class="floating-card card-3">
+                            <i class="fas fa-file-pdf"></i>
+                            <p>Quick Reports</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Tests Section -->
+    <section class="py-5 bg-light" id="tests">
+        <div class="container">
+            <div class="section-header text-center mb-5">
+                <h2 class="section-title">Popular Tests</h2>
+                <p class="section-subtitle">Commonly booked tests by our patients</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="test-card">
+                        <div class="test-icon">
+                            <i class="fas fa-droplet"></i>
+                        </div>
+                        <h5>CBC - Complete Blood Count</h5>
+                        <p>Comprehensive blood cell analysis</p>
+                        <div class="test-meta">
+                            <span class="badge bg-primary">₹299</span>
+                            <span class="badge bg-light text-dark">4 Labs</span>
+                        </div>
+                        <button class="btn btn-outline-primary btn-sm w-100 mt-3">Compare & Book</button>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="test-card">
+                        <div class="test-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                            <i class="fas fa-flask"></i>
+                        </div>
+                        <h5>Thyroid Profile (TSH, T3, T4)</h5>
+                        <p>Complete thyroid function test</p>
+                        <div class="test-meta">
+                            <span class="badge bg-primary">₹499</span>
+                            <span class="badge bg-light text-dark">6 Labs</span>
+                        </div>
+                        <button class="btn btn-outline-primary btn-sm w-100 mt-3">Compare & Book</button>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="test-card">
+                        <div class="test-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h5>Lipid Profile</h5>
+                        <p>Cholesterol & triglycerides test</p>
+                        <div class="test-meta">
+                            <span class="badge bg-primary">₹399</span>
+                            <span class="badge bg-light text-dark">5 Labs</span>
+                        </div>
+                        <button class="btn btn-outline-primary btn-sm w-100 mt-3">Compare & Book</button>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="test-card">
+                        <div class="test-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                            <i class="fas fa-vial"></i>
+                        </div>
+                        <h5>Blood Sugar (Fasting & PP)</h5>
+                        <p>Diabetes screening test</p>
+                        <div class="test-meta">
+                            <span class="badge bg-primary">₹199</span>
+                            <span class="badge bg-light text-dark">7 Labs</span>
+                        </div>
+                        <button class="btn btn-outline-primary btn-sm w-100 mt-3">Compare & Book</button>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="test-card">
+                        <div class="test-icon" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <h5>Vitamin D & B12</h5>
+                        <p>Vitamin deficiency screening</p>
+                        <div class="test-meta">
+                            <span class="badge bg-primary">₹599</span>
+                            <span class="badge bg-light text-dark">4 Labs</span>
+                        </div>
+                        <button class="btn btn-outline-primary btn-sm w-100 mt-3">Compare & Book</button>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="test-card">
+                        <div class="test-icon" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                            <i class="fas fa-person"></i>
+                        </div>
+                        <h5>COVID-19 RT-PCR Test</h5>
+                        <p>Rapid & accurate results</p>
+                        <div class="test-meta">
+                            <span class="badge bg-primary">₹349</span>
+                            <span class="badge bg-light text-dark">8 Labs</span>
+                        </div>
+                        <button class="btn btn-outline-primary btn-sm w-100 mt-3">Compare & Book</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-5">
+                <a href="#" class="btn btn-primary btn-lg">View All Tests <i class="fas fa-arrow-right ms-2"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="section-header text-center mb-5">
+                <h2 class="section-title">Why Choose Agarsen Laboratory?</h2>
+                <p class="section-subtitle">Premium healthcare experience with trust & reliability</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h5>Best Prices</h5>
+                        <p>Compare prices across multiple laboratories and get the best deal</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <h5>Home Collection</h5>
+                        <p>Sample collection at your doorstep at convenient time slots</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h5>Fast Results</h5>
+                        <p>Get test reports in as little as 24 hours with online access</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-certificate"></i>
+                        </div>
+                        <h5>NABL Accredited</h5>
+                        <p>All partner laboratories are NABL certified for quality assurance</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Laboratories Section -->
+    <section class="py-5 bg-light" id="laboratories">
+        <div class="container">
+            <div class="section-header text-center mb-5">
+                <h2 class="section-title">Featured Laboratories</h2>
+                <p class="section-subtitle">Trusted healthcare partners</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="lab-card">
+                        <div class="lab-image" style="background: url('https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=500') center/cover;"></div>
+                        <div class="lab-content">
+                            <h5>Apollo Diagnostics</h5>
+                            <div class="lab-rating mb-2">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half"></i>
+                                <span class="ms-2">4.8/5 (1.2k reviews)</span>
+                            </div>
+                            <p><i class="fas fa-map-marker-alt text-primary"></i> Downtown Medical Center</p>
+                            <div class="lab-features mb-3">
+                                <span class="badge bg-success">Home Collection</span>
+                                <span class="badge bg-info">24/7 Available</span>
+                            </div>
+                            <a href="#" class="btn btn-primary btn-sm w-100">View Profile</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="lab-card">
+                        <div class="lab-image" style="background: url('https://images.unsplash.com/photo-1631217314830-4abbf0f27f65?w=500') center/cover;"></div>
+                        <div class="lab-content">
+                            <h5>Dr. Lal PathLabs</h5>
+                            <div class="lab-rating mb-2">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span class="ms-2">4.9/5 (1.5k reviews)</span>
+                            </div>
+                            <p><i class="fas fa-map-marker-alt text-primary"></i> Medical Plaza Building</p>
+                            <div class="lab-features mb-3">
+                                <span class="badge bg-success">Home Collection</span>
+                                <span class="badge bg-info">NABL Certified</span>
+                            </div>
+                            <a href="#" class="btn btn-primary btn-sm w-100">View Profile</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="lab-card">
+                        <div class="lab-image" style="background: url('https://images.unsplash.com/photo-1579154204601-01d82a27c529?w=500') center/cover;"></div>
+                        <div class="lab-content">
+                            <h5>Metropolis Healthcare</h5>
+                            <div class="lab-rating mb-2">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half"></i>
+                                <span class="ms-2">4.7/5 (980 reviews)</span>
+                            </div>
+                            <p><i class="fas fa-map-marker-alt text-primary"></i> Central Healthcare Hub</p>
+                            <div class="lab-features mb-3">
+                                <span class="badge bg-success">Home Collection</span>
+                                <span class="badge bg-info">Fast Report</span>
+                            </div>
+                            <a href="#" class="btn btn-primary btn-sm w-100">View Profile</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Health Packages Section -->
+    <section class="py-5" id="packages">
+        <div class="container">
+            <div class="section-header text-center mb-5">
+                <h2 class="section-title">Health Packages</h2>
+                <p class="section-subtitle">Comprehensive health checkup packages</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="package-card">
+                        <div class="package-badge">Popular</div>
+                        <h5>Full Body Checkup</h5>
+                        <p class="package-price">₹1,999</p>
+                        <p class="package-description">Complete health screening with 25+ tests</p>
+                        <ul class="package-tests">
+                            <li><i class="fas fa-check"></i> CBC, LFT, KFT</li>
+                            <li><i class="fas fa-check"></i> Thyroid Profile</li>
+                            <li><i class="fas fa-check"></i> Lipid Profile</li>
+                            <li><i class="fas fa-check"></i> Blood Sugar</li>
+                            <li><i class="fas fa-check"></i> Vitamin D & B12</li>
+                        </ul>
+                        <button class="btn btn-primary w-100 mt-3">Book Now</button>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="package-card">
+                        <div class="package-badge" style="background: #667eea;">Women's Health</div>
+                        <h5>Women's Health Package</h5>
+                        <p class="package-price">₹1,599</p>
+                        <p class="package-description">Special screening for women's wellness</p>
+                        <ul class="package-tests">
+                            <li><i class="fas fa-check"></i> Full Blood Work</li>
+                            <li><i class="fas fa-check"></i> Thyroid Profile</li>
+                            <li><i class="fas fa-check"></i> Hormonal Assessment</li>
+                            <li><i class="fas fa-check"></i> Breast Health Check</li>
+                            <li><i class="fas fa-check"></i> Vitamin Screening</li>
+                        </ul>
+                        <button class="btn btn-primary w-100 mt-3">Book Now</button>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="package-card">
+                        <div class="package-badge" style="background: #f093fb;">Heart Health</div>
+                        <h5>Heart Checkup Package</h5>
+                        <p class="package-price">₹2,499</p>
+                        <p class="package-description">Complete cardiac health assessment</p>
+                        <ul class="package-tests">
+                            <li><i class="fas fa-check"></i> Lipid Profile</li>
+                            <li><i class="fas fa-check"></i> Cardiac Markers</li>
+                            <li><i class="fas fa-check"></i> Blood Pressure Check</li>
+                            <li><i class="fas fa-check"></i> Blood Sugar & Thyroid</li>
+                            <li><i class="fas fa-check"></i> ECG Report</li>
+                        </ul>
+                        <button class="btn btn-primary w-100 mt-3">Book Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="section-header text-center mb-5">
+                <h2 class="section-title">Patient Testimonials</h2>
+                <p class="section-subtitle">What our patients say about us</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="testimonial-card">
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">"Great service! The home collection was at my doorstep on time, and results were delivered quickly. Highly recommended."</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">RJ</div>
+                            <div>
+                                <h6 class="mb-0">Rajesh Kumar</h6>
+                                <small>Delhi</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="testimonial-card">
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">"The price comparison feature saved me a lot of money. Easy booking process and excellent customer support. Thanks!"</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">SM</div>
+                            <div>
+                                <h6 class="mb-0">Sarah Mehra</h6>
+                                <small>Mumbai</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="testimonial-card">
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">"Professional service, reliable results, and quick turnaround time. Best platform for booking lab tests. Five stars!"</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">AP</div>
+                            <div>
+                                <h6 class="mb-0">Arjun Patel</h6>
+                                <small>Bangalore</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-5 cta-section">
+        <div class="container text-center">
+            <h2 class="mb-3">Ready to Book Your Test?</h2>
+            <p class="mb-4">Join thousands of patients who trust Agarsen Laboratory for their health needs</p>
+            <button class="btn btn-light btn-lg">Get Started <i class="fas fa-arrow-right ms-2"></i></button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row g-4 mb-4">
+                <div class="col-md-3">
+                    <h6 class="mb-3">About Agarsen</h6>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Press</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h6 class="mb-3">For Patients</h6>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="#">Book Tests</a></li>
+                        <li><a href="#">Compare Prices</a></li>
+                        <li><a href="#">Home Collection</a></li>
+                        <li><a href="#">My Dashboard</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h6 class="mb-3">For Labs</h6>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="#">Partner With Us</a></li>
+                        <li><a href="#">Lab Dashboard</a></li>
+                        <li><a href="#">Pricing</a></li>
+                        <li><a href="#">Support</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h6 class="mb-3">Contact & Legal</h6>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <hr class="my-4">
+            
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2024 Agarsen Laboratory. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="#" class="text-white me-3"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="text-white"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

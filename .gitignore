@@ -1,0 +1,39 @@
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Dependencies
+node_modules/
+composer.lock
+/vendor/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Laravel
+bootstrap/cache/
+storage/
+resources/views/vendor/
+
+# Logs
+*.log
+logs/
+
+# Compiled files
+/public/css/compiled/
+/public/js/compiled/
+
+# Temporary files
+*.tmp
+*.temp
+.tmp/
+
+# OS
+Thumbs.db
+.DS_Store
